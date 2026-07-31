@@ -1,12 +1,33 @@
 # HQH-539-RTL
 
-Public SystemVerilog design of the HQH-539 ternary-map core, published under Kerckhoffs's principle for open inspection and independent cryptanalysis.
+Public Kerckhoffs-facing target for SystemVerilog of the HQH-539 ternary-map cores.
 
-Security rests on the hardness of the underlying problem, not on secrecy of the algorithm or the implementation.
+## Status (2026-07-31)
+
+**This repository is a stub.** It currently contains this README only.  
+Full RTL, testbenches, and Vivado projects live in:
+
+**[ArvinHampton/539-Labs-repo](https://github.com/ArvinHampton/539-Labs-repo)** → `rtl/`, `vivado/`, `test_vectors/`, `python/`.
+
+Python goldens and KATs also appear under Master:
+
+**[docs/hqh539-verification](https://github.com/ArvinHampton/539-Labs-Master/tree/main/docs/hqh539-verification)**
+
+Until RTL sources are copied or mirrored here, treat **539-Labs-repo** as the implementation source for hardware.
+
+---
+
+## Intended contents (when populated)
+
+- `rtl/div3_*.sv` — pipelined division by 3
+- `rtl/hqh539_t3core_canonical.sv` — Canonical T3 (production map)
+- `rtl/hqh539_t3core_t4121.sv` — historical experimental variant (set aside for crypto)
+- Testbenches and KAT vectors
+- Timing notes
 
 ## Maps
 
-**Canonical T3 (primary – matches the production HQH-539 cryptographic primitive and Python golden model)**
+**Canonical T3 (production):**
 
 ```
 T3(n) =
@@ -15,43 +36,19 @@ T3(n) =
   (2*n + 1) // 3    if n ≡ 2 (mod 3)
 ```
 
-**T4121 experimental variant (prior hardware exploration that achieved post-route timing closure)**
+T4121 is retained only as historical hardware exploration (weaker observed crypto hardness).
 
-Identical for residues 0 and 2; residue 1 uses 4q + 1.
+## Category A / Category B
 
-The production HQH-539 construction applies the Canonical map for a fixed total of 539 steps (structured as 18 + 521) inside a SHA3-512 seed/finalize wrapper.
+- **Category A:** local map definitions; measured synth/timing metrics; constant-time RTL structure; SHA3-512 front-end properties.
+- **Category B:** framework hardness, free-map “exactly 539 steps”, G4 clock, full HQCC global claims.
 
-## Repository contents (initial population)
+Hardness language only:
 
-- rtl/div3_1024_pipelined.sv – map-agnostic pipelined 1024-bit division by 3
-- rtl/hqh539_t3core_canonical.sv – Canonical T3 core (primary)
-- rtl/hqh539_t3core_t4121.sv – T4121 experimental core
-- Python reference (Canonical)
-- Selected testbenches and Known Answer Test vectors
-- Timing notes for the T4121 experimental core (M4 post-route WNS +0.162 ns @ 100 MHz target, 17 cycles/step)
-
-## Category A versus Category B
-
-Category A (concrete, checkable):
-- The local map definitions and integrality under integer arithmetic
-- Measured hardware metrics of the published cores
-- Constant-time properties of the RTL
-- The SHA3-512 components of the surrounding construction
-
-Category B (framework-internal, pending independent peer review):
-- Claims that the unrestricted raw T3 map terminates in exactly 539 steps
-- Holographic enforcement, 61 ω-punctures, brane-leakage clock G4, or the full S²-11DM²ET-X unification interpretation
-
-All security statements for the HQH-539 layer itself are framed as: computationally infeasible with known classical and quantum methods, pending independent cryptanalysis and peer review.
+> Computationally infeasible to break with known classical and quantum methods, pending independent peer review of the full S²-11DM²ET-X security reduction.
 
 ## License
 
-Copyright © 539 Labs LLC / Arvin B. Hampton.
-
-Released for public inspection, verification, and cryptanalysis. Operational secrets, deploy credentials, and NDA-gated packages remain outside this repository.
-
+Copyright © 539 Labs LLC / Arvin B. Hampton.  
+Released for public inspection when sources are published here.  
 Contact: arvin@539labs.org
-
----
-
-Kerckhoffs compliance: the algorithm and the RTL are public. The key (or the hard problem) is what must remain secret.
