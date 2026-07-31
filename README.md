@@ -52,3 +52,11 @@ Hardness language only:
 Copyright © 539 Labs LLC / Arvin B. Hampton.  
 Released for public inspection when sources are published here.  
 Contact: arvin@539labs.org
+
+## Option A (Canonical product core)
+
+Primary map is **Canonical T3**. T4121 is historical.
+
+- `rtl/hqh539_t3core.sv` — Canonical  
+- `rtl/hqh539_t3core_t4121.sv` — historical  
+- `test_vectors_canonical/` — product Phase-2 KATs  
